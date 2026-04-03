@@ -1,6 +1,6 @@
 import argparse
 from aws_toolkit import ec2, s3, rds, lambda_service
-
+from aws_toolkit import mongodb
 def main():
     parser = argparse.ArgumentParser(description="AWS AudioBook Toolkit")
 
@@ -28,6 +28,12 @@ def main():
     lambda_parser.add_argument("action", choices=["deploy", "invoke"])
     lambda_parser.add_argument("--function")
 
+    mongo_parser = subparsers.add_parser("mongo")
+    mongo_parser.add_argument("action", choices=["create", "list", "update", "delete"])
+    mongo_parser.add_argument("--title")
+    mongo_parser.add_argument("--author")
+    mongo_parser.add_argument("--id")
+
     args = parser.parse_args()
 
     if args.service == "ec2":
@@ -38,6 +44,11 @@ def main():
         rds.handle_rds(args)
     elif args.service == "lambda":
         lambda_service.handle_lambda(args)
+    elif args.service == "mongo":
+        if args.action == "create":
+            mongodb.create_book(args.title, args.author)
+    elif args.action == "list":
+        mongodb.list_books()
 
 if __name__ == "__main__":
     main()
