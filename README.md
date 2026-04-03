@@ -1,2 +1,16 @@
-# AWS-Scripts
-Automate AWS with ease! This repository features Python scripts for managing EC2, S3, Lambda, DynamoDB, RDS, and more. Simplify cloud tasks, learn boto3, and follow best practices with secure credentials and examples. Perfect for developers and DevOps looking to streamline workflows and explore AWS!
+# AWS AudioBook Automation Toolkit
+
+A CLI-based DevOps toolkit to manage AWS infrastructure for an AudioBook system.
+
+## Features
+- EC2 lifecycle automation
+- S3 audio file storage
+- RDS database management
+- Lambda deployment
+- CLI + Dry-run support
+
+## Usage
+
+```bash
+python aws_toolkit/cli.py ec2 launch --dry-run
+python aws_toolkit/cli.py s3 upload --file sample.mp3
